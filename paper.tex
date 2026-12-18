@@ -1,0 +1,928 @@
+\documentclass[11pt,a4paper,reqno,oneside]{amsart}
+\usepackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=26mm,includeheadfoot,headheight=15pt,headsep=12pt,footskip=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={A four-dimensional polynomial counterexample to finite-jet determination of small-time local controllability},
+  pdfauthor={Haibo Lu},
+  pdfsubject={Geometric control theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+
+\title[Finite jets and controllability in dimension four]%
+{A four-dimensional polynomial counterexample to finite-jet determination
+of small-time local controllability}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\subjclass[2020]{Primary 93B05, 93C10}
+\keywords{Small-time local controllability, finite jets, polynomial vector fields,
+reachable sets, switching}
+
+\begin{document}
+\begin{abstract}
+We construct a polynomial control-affine system on $\R^4$ that is
+small-time locally controllable at the origin with two measurable controls
+in $[-1,1]$. Writing $x$ for the first coordinate, we show that adding
+$x^{2k}$ to the last equation destroys this property for every integer
+$k\ge1$. Thus no finite jet of the fixed system guarantees controllability.
+The control driving $x$ also selects between two squares in the last
+equation. A slow transition in $\log x$ allows us to reach the negative
+fourth axis. For trajectories from zero returning to $x=0$ in time
+$\tau\le1/8$, we bound the final height from below by
+$-\tfrac23\tau^3 a^2 e^{-1/(2a)}$ when $a=\max|x|>0$. For each $k$ the
+integral of $x^{2k}$ dominates this loss uniformly in small time.
+For the base system the largest centered reachable ball has radius
+$\exp[-(1120/9+o(1))/T^2]$ as $T\downarrow0$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+How many derivatives of the vector fields at an equilibrium suffice to
+guarantee small-time local controllability? Agrachev posed this question
+for a finite family of analytic vector fields \cite[question (a)]{Agr}.
+In the control-affine formulation of Jafarpour
+\cite[Conjecture 1.1]{Jaf}, the order may depend on the entire controllable
+system. Jin gave a five-dimensional polynomial counterexample
+\cite[Theorem 1]{JinJets}. We give a counterexample in dimension four and
+determine the small-time logarithmic asymptotics of its reachable balls.
+
+\subsection{A fixed system and its perturbations}
+We consider a tuple $X=(X_0,\ldots,X_m)$ of real analytic vector fields
+near $0\in\R^n$, with $X_0(0)=0$. Write $\cR_X(T)$ for the endpoints of
+absolutely continuous trajectories satisfying
+\[
+ \dot p=X_0(p)+\sum_{j=1}^m u_j X_j(p)\quad\text{a.e.},\qquad p(0)=0,
+\]
+in any duration $0\le\tau\le T$, with Lebesgue measurable controls
+$u\in[-1,1]^m$ almost everywhere. The system is \emph{small-time locally
+controllable} (STLC) at $0$ if $0\in\operatorname{int}\cR_X(T)$ for every
+$T>0$. By inclusion it suffices to check all sufficiently small $T$.
+Waiting at the origin with zero input gives the same endpoints in time
+exactly $T$. The input bound is fixed as $T$ decreases.
+
+For a given STLC tuple $X$, the finite-jet question asks whether some
+integer $N\ge0$ guarantees STLC for every analytic tuple $Y$ of the same
+dimensions with the same control set and
+\begin{equation}\label{eq:jet}
+ D^\alpha Y_j(0)=D^\alpha X_j(0)
+ \qquad (0\le j\le m,\ |\alpha|\le N).
+\end{equation}
+Here $|\alpha|$ is the total order of a state derivative.
+
+In coordinates $(x,y,h,z)$ on $\R^4$, set
+\begin{equation}\label{eq:squares}
+ q_+=2xh+y,\qquad q_-=2xh+4y,\qquad
+ Q_u=\frac{1+u}{2}q_+^2+\frac{1-u}{2}q_-^2.
+\end{equation}
+Our base system is
+\begin{equation}\label{eq:base}
+ \dot x=u,\qquad \dot y=h,\qquad \dot h=v,\qquad
+ \dot z=Q_u-x^2y^2,\qquad (u,v)\in[-1,1]^2.
+\end{equation}
+In particular the three polynomial vector fields are
+\begin{align*}
+ X_0&=\left(0,h,0,\tfrac12(q_+^2+q_-^2)-x^2y^2\right),\\
+ X_1&=\left(1,0,0,\tfrac12(q_+^2-q_-^2)\right),\qquad
+ X_2=(0,0,1,0).
+\end{align*}
+For each integer $k\ge1$, let $X^{(k)}$ have the same controlled fields
+and drift $X_0+x^{2k}e_z$, where $e_z=(0,0,0,1)$. Its last equation is
+\begin{equation}\label{eq:pert}
+ \dot z=Q_u-x^2y^2+x^{2k}.
+\end{equation}
+The obstruction to controllability holds on an entire hyperplane section.
+
+\begin{theorem}\label{thm:jet}
+System \eqref{eq:base} is STLC at the origin. For every integer $k\ge1$
+there is a $T_k>0$ such that
+\begin{equation}\label{eq:section}
+ \cR_{X^{(k)}}(T)\cap\{x=0\}\ \subset\ \{z\ge0\}
+ \qquad (0<T\le T_k).
+\end{equation}
+In particular, for every integer $N\ge0$ and every $k$ with $2k>N$,
+$Y=X^{(k)}$ satisfies \eqref{eq:jet} and fails to be STLC at the origin.
+\end{theorem}
+
+The choice of $X$ thus precedes the choice of $N$. Although $X$ has
+degree four, the comparison class has no common degree bound.
+The argument leaves dimension three undecided.
+
+For the base system write $\cR(T)=\cR_X(T)$. To compare motion along
+the negative $z$-axis with motion in all directions, define
+\begin{equation}\label{eq:radii}
+ \begin{aligned}
+ b(T)&=\sup\{r>0:B(0,r)\subset\cR(T)\},\\
+ d(T)&=\sup\{s\ge0:-s e_z\in\cR(T)\},
+ \end{aligned}
+\end{equation}
+where $B$ is an open Euclidean ball. We have $b(T)\le d(T)$, and the
+two quantities have the same leading term on a logarithmic scale.
+
+\begin{theorem}\label{thm:rate}
+For system \eqref{eq:base},
+\begin{equation}\label{eq:rate}
+ \lim_{T\downarrow0}T^2\log b(T)
+ =\lim_{T\downarrow0}T^2\log d(T)=-\frac{1120}{9}.
+\end{equation}
+\end{theorem}
+
+\subsection{The logarithmic transition}
+On an outward segment $x=t>0$, write $y=x^{-1/2}f(\log x)$.
+Since $u=1$, the cost of the square in \eqref{eq:squares} is
+\[
+ \int q_+^2\dd t=4\int |f'(s)|^2\dd s,\qquad s=\log x.
+\]
+When $f$ rises from zero to $\beta$ over an interval of length $L$,
+Cauchy--Schwarz gives a cost of at least $4\beta^2/L$. A nearly linear
+transition comes arbitrarily close to this value. On the way back, $u=-1$ selects a different square,
+which vanishes for $y$ proportional to $x^2$. The gain from $x^2y^2$
+over both legs is of order $\beta^2 a^2$ for an excursion to $x=a$.
+Thus a logarithmic length of order $a^{-2}$ suffices. The bound on
+$\ddot y$ then requires a very small amplitude in this construction.
+The two legs meet through a short turn at fixed $x$.
+
+To bound negative motion for arbitrary controls with $x(\tau)=0$ we
+add the total derivative of $xw(x)y^2$ to $\dot z$. A single logarithmic
+weight $w$ works for both extreme velocities. With $a=\max |x|>0$,
+the resulting comparison for $\tau\le T\le1/8$ is
+\[
+ z_{\rm base}(\tau)\ge -\tfrac23 T^3a^2 e^{-1/(2a)},\qquad
+ \int_0^\tau x^{2k}\dd t\ge\frac{a^{2k+1}}{2k+1}.
+\]
+In particular, the integral of $x^{2k}$ dominates the possible loss
+for small $T$ at each fixed $k$. Both estimates use the actual peak. Replacing $a$ by $T$ in the first
+would lose control of excursions with $a\ll T$. To obtain the constant
+in \eqref{eq:rate} we also account for the time available to return
+to $x=0$.
+
+\subsection{Relation to earlier results}
+Jafarpour's second question \cite[Conjecture 1.2]{Jaf} asks whether STLC
+implies $B(0,CT^N)\subset\cR_X(T)$ for some $C>0$, $N\ge1$ and all
+sufficiently small $T$. Using closed balls gives the same condition after
+decreasing $C$. For two analytic systems on $\R^n$ with a common equilibrium,
+the control cube and complete dynamics for piecewise constant inputs,
+Jafarpour \cite[Assumption 1 and Theorem 7.1]{Jaf} proves that this ball
+condition of order $N$ for $X$ implies the same condition for $Y$ under
+\eqref{eq:jet}. Theorem~\ref{thm:rate}
+quantifies the failure of the ball condition here. The exclusion
+\eqref{eq:section} requires a separate estimate for the perturbed systems.
+
+Jin's construction \cite{JinBall,JinJets} starts from the scalar-input
+system studied by Beauchard and Marbach \cite[Proposition 1.21 and \S6]{BM},
+\[
+ \dot x_1=u,\quad \dot x_2=x_1,\quad \dot x_3=x_2,\quad
+ \dot x_4=x_1^2x_3^2-\lambda x_2^4.
+\]
+They prove that there exists a threshold $\lambda_*$ such that for
+$\lambda\le\lambda_*$ every return of the first three coordinates to
+zero from the origin gives $x_4\ge0$, even for integrable inputs.
+For $\lambda>\lambda_*$ small smooth inputs suffice for STLC. Jin
+\cite[Theorem 1 and Lemmas 2--3]{JinBall} used $\lambda=1/9+x_5^2$ with
+a separately controlled $\dot x_5=v$. The resulting system is STLC, yet
+negative fourth-axis displacements are smaller than every power of time.
+Jin then compared the bound in terms of $\max|x_5|$ with the cost of
+adding $x_5^{2k}$ to the fourth equation \cite[\S2]{JinJets}.
+We use this comparison in dimension four. In \eqref{eq:base} the
+coordinate $x$ serves both as the variable of the logarithmic transition
+and as the coordinate penalized in \eqref{eq:pert}. Its velocity also
+determines the weights of the two squares.
+
+Agrachev \cite[questions (a)--(c)]{Agr} uses finite concatenations of
+positive-time flows of a finite family, with total time strictly less
+than $T$. Questions (a) and (b) concern jets and power-law inner balls,
+respectively. Question (c) asks whether a single bound on the number
+of switches suffices for all small $T$. In a four-dimensional scalar-input
+example Kawski \cite[Claims 1--2]{Kaw} proved STLC and showed that a fixed
+bound on the sign changes of the primitive of the control precludes
+small-time motion along the negative fourth axis. This rules out a
+uniform switch bound, while the question about jets concerns changes
+to the vector fields.
+
+For \eqref{eq:base} take the four fields
+\begin{equation}\label{eq:vertices}
+ F_{\sigma,\omega}=X_0+\sigma X_1+\omega X_2,\qquad
+ \sigma,\omega\in\{-1,1\}.
+\end{equation}
+Write $\cA(T)$ for the endpoints from zero of these concatenations in
+time strictly less than $T$. Here STLC means $0\in\operatorname{int}\cA(T)$
+for every $T>0$. All three questions can be tested on this one family.
+
+\begin{corollary}\label{cor:vertices}
+The family \eqref{eq:vertices} is STLC, and adding $x^{2k}e_z$ to every
+member destroys STLC for each $k\ge1$. The limits in \eqref{eq:rate}
+hold with $\cA(T)$ in place of $\cR(T)$ in \eqref{eq:radii}.
+No uniform bound on the number of switches suffices to reach a
+neighborhood of zero for all small $T$.
+\end{corollary}
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:construct} constructs reachable balls and gives the lower
+estimate in \eqref{eq:rate}. The peak bound in Section~\ref{sec:peak}
+completes the proof of Theorem~\ref{thm:jet}. Section~\ref{sec:sharp}
+proves the matching upper estimate in \eqref{eq:rate} by treating large
+excursions and small oscillations separately. Section~\ref{sec:vertices} proves
+Corollary~\ref{cor:vertices} by preserving two moments on each time interval.
+
+\noindent\textbf{Conventions and notation.}
+All logarithms are natural. We write $Q$ for $Q_{u(t)}$ along a trajectory.
+A loop returns $(x,y,h)$ to zero and may change $z$.
+Constants denoted by $C$ may change between estimates and are independent
+of the controls and small times unless indicated otherwise.
+
+\section{Loops and a reachable ball}\label{sec:construct}
+
+The first three coordinates can be steered by a single integrator and a
+double integrator. To reach a ball we first produce both signs of $z$ at
+$(x,y,h)=0$, then compensate for the change in $z$ during the final
+steering. We keep track of the size of the negative displacement.
+
+For both systems, successive integration of $u,v,h$ and the last equation
+gives a unique absolutely continuous solution from every initial state on
+every finite interval. Changing the initial $z$ merely translates the last
+coordinate. From the origin,
+\begin{equation}\label{eq:basic}
+ |x(t)|\le t,\qquad |h(t)|\le t,\qquad |y(t)|\le t^2/2 .
+\end{equation}
+In particular $|\dot z|\le 16t^4+t^6/4+t^{2k}$ a.e. for the perturbed system,
+with the last summand omitted for the base system. Thus all sufficiently
+short trajectories stay inside any prescribed state neighborhood of zero.
+
+\subsection{The negative displacement}
+On $x>0$, setting the active square to zero on each leg gives
+\[
+ 2x\frac{\dif y}{\dif x}+y=0\quad (u=1),\qquad
+ -2x\frac{\dif y}{\dif x}+4y=0\quad (u=-1).
+\]
+The outward solution $y=\beta x^{-1/2}$ is singular at zero for
+$\beta>0$, while the return solution proportional to $x^2$ ends there
+with $h=0$. We cut off the outward solution near zero. For a turn at
+$x=a$ the two legs then contribute asymptotically $1/2$ and $1/7$ to
+the integral of $x^2y^2$ in units of $\beta^2a^2$.
+
+\begin{lemma}\label{lem:loop}
+Fix $\ell>56/9$. For all sufficiently small $a>0$ there is an admissible
+loop of \eqref{eq:base} of duration $2a+o(a)$ and maximum $x$ equal to $a$
+with
+\begin{equation}\label{eq:gain}
+ \Delta z\le -c_\ell a^7\exp(-5\ell/a^2)
+\end{equation}
+for a constant $c_\ell>0$ independent of $a$.
+\end{lemma}
+
+\begin{proof}
+We construct the two legs and match their values of $y$ and $h$ at the turn.
+
+\smallskip
+\noindent\textbf{Outward motion.}
+Choose a nondecreasing $g\in C^{1,1}([0,1])$ with $g(0)=0$, $g(1)=1$,
+$g'(0)=g'(1)=0$ and
+\begin{equation}\label{eq:gap}
+ \frac4\ell\int_0^1 g'(s)^2\dd s < \frac12+\frac17=\frac9{14}.
+\end{equation}
+Indeed, for $0<\eta<1/2$ we may take
+\[
+ g'(s)=\frac{\min\{1,s/\eta,(1-s)/\eta\}}{1-\eta}.
+\]
+Then $\int_0^1 g'=1$ and
+$\int_0^1 (g')^2=(1-4\eta/3)/(1-\eta)^2\to1$ as $\eta\downarrow0$.
+The strict inequality
+$\ell>56/9$ gives \eqref{eq:gap} for small $\eta$.
+
+Put $L=\ell/a^2$, $b_0=a e^{-L}$ and
+\[
+ Y(x)=
+ \begin{cases}
+  0,&0\le x\le b_0,\\
+  x^{-1/2}g\bigl(\log(x/b_0)/L\bigr),& b_0<x\le a .
+ \end{cases}
+\]
+The value and first derivative match at $b_0$. On $b_0<x<a$, with
+$s=\log(x/b_0)/L$, we have almost everywhere
+\begin{align}
+ 2xY'+Y&=\frac{2g'(s)}{L\sqrt{x}},\label{eq:cancel}\\
+ Y''&=x^{-5/2}\left(\tfrac34g(s)-\tfrac2L g'(s)
+                           +\tfrac1{L^2}g''(s)\right).\label{eq:accel}
+\end{align}
+Since $g'$ is Lipschitz, so is $Y'$ on each piece and hence across the
+join. By \eqref{eq:accel},
+$\|Y''\|_\infty\le C_g b_0^{-5/2}$ once $L\ge1$.
+Fix a small $\gamma>0$ with $\gamma C_g\le1$ and set
+\begin{equation}\label{eq:beta}
+ \beta=\gamma b_0^{5/2}
+       =\gamma a^{5/2}\exp(-5\ell/(2a^2)).
+\end{equation}
+For the stated choice of $g'$, this amplitude is optimal up to a power
+of $L$ for the given profile. Indeed, the right limit in
+\eqref{eq:accel} at $b_0$ is $b_0^{-5/2}/[\eta(1-\eta)L^2]$, so
+$|\beta Y''|\le1$ a.e.\ requires $\beta\le\eta(1-\eta)L^2 b_0^{5/2}$.
+
+For $0\le t\le a$ we take $x=t$, $y=\beta Y(x)$, $h=\beta Y'(x)$.
+Then $u=1$ and $v=\beta Y''(x)$ is admissible. We end at
+\begin{equation}\label{eq:outend}
+ (x,y,h)=\bigl(a,\beta a^{-1/2},-\tfrac12\beta a^{-3/2}\bigr).
+\end{equation}
+Using \eqref{eq:cancel} and $\dd x/x=L\dd s$ for the square, and $r=x/a$
+for the negative term, we obtain
+\begin{equation}\label{eq:out}
+ \frac{\Delta z_{\rm out}}{\beta^2a^2}
+ =\frac4\ell\int_0^1 g'(s)^2\dd s
+   -\int_{e^{-L}}^1 r\,g\bigl(1+L^{-1}\log r\bigr)^2\dd r .
+\end{equation}
+Extending the integrand in the second term of \eqref{eq:out} by zero
+to $(0,e^{-L})$, we have pointwise convergence to $r$ on $(0,1]$ and
+domination by $r$. Hence this integral tends to $1/2$.
+
+\smallskip
+\noindent\textbf{The turn.}
+To return along $y=\beta a^{-5/2}x^2$ at speed $\dot x=-1$ we need
+$h=-2\beta a^{-3/2}$ at $x=a$. We change $h$ from its value in
+\eqref{eq:outend} without a net change in $y$. Put
+\[
+ p(r)=-\tfrac12+6r-\tfrac{15}{2}r^2,\qquad
+ d_a=9\beta a^{-3/2}.
+\]
+Then $p(0)=-1/2$, $p(1)=-2$, $\int_0^1p=0$, $|p|\le2$ and $|p'|\le9$
+on $[0,1]$. In local time $0\le s\le d_a$ take
+\[
+ u=0,\quad x=a,\quad h=\beta a^{-3/2}p(s/d_a),\quad
+ v=p'(s/d_a)/9 .
+\]
+The zero integral ensures the required final $y$. By \eqref{eq:beta},
+$d_a=o(a)$. For $d_a\le a$ we have $|y|\le3\beta a^{-1/2}$ throughout
+the turn, so $|q_\pm|\le16\beta a^{-1/2}$. Hence
+\begin{equation}\label{eq:turn}
+ \Delta z_{\rm turn}\le256\beta^2 a^{-1}d_a
+       =2304\beta^3 a^{-5/2}=o(\beta^2a^2).
+\end{equation}
+
+\smallskip
+\noindent\textbf{Return.}
+During the next $a$ units of time let $u=-1$ and
+\[
+ y=\beta a^{-5/2}x^2,\qquad h=-2\beta a^{-5/2}x,\qquad
+ v=2\beta a^{-5/2}.
+\]
+The initial data agree with the end of the turn, $|v|\le1$ for small
+$a$ by \eqref{eq:beta}, and $(x,y,h)$ ends at zero. Since $q_-=0$,
+\begin{equation}\label{eq:back}
+ \Delta z_{\rm back}=-\beta^2 a^{-5}\int_0^a x^6\dd x
+                     =-\tfrac17\beta^2a^2.
+\end{equation}
+Combining \eqref{eq:out}, \eqref{eq:turn} and \eqref{eq:back}, we have
+\[
+ \limsup_{a\downarrow0}\frac{\Delta z}{\beta^2a^2}
+ \le \frac4\ell\int_0^1 g'(s)^2\dd s-\frac9{14}<0
+\]
+by \eqref{eq:gap}. Now \eqref{eq:beta} gives \eqref{eq:gain}.
+\end{proof}
+
+\subsection{From a vertical interval to a ball}
+Only one loop is needed for each target. We reserve a fixed fraction of
+the time budget for steering the first three coordinates. The fraction
+can be arbitrarily small.
+
+\begin{proposition}\label{prop:lower}
+For fixed $0<\varepsilon<1/2$ and $\ell>56/9$, set $a=(1-\varepsilon)T/2$.
+For all sufficiently small $T>0$,
+\begin{equation}\label{eq:ball}
+ B(0,r_T/2)\subset\cR(T),\qquad
+ r_T=c_\ell a^7\exp(-5\ell/a^2),
+\end{equation}
+where $c_\ell$ is as in Lemma~\ref{lem:loop}.
+\end{proposition}
+
+\begin{proof}
+For a positive displacement of duration $a$ take $x=u=0$ and
+$y=t^2(a-t)^2$ with $h=\dot y$, $v=\ddot y$.
+This is a loop with $\|v\|_\infty\le2a^2$ and
+\[
+ \Delta z=\tfrac{17}{2}a^9\int_0^1 r^4(1-r)^4\dd r .
+\]
+For small $T$ this exceeds $r_T$. On either this loop or that of
+Lemma~\ref{lem:loop}, keep $u$ and all durations fixed and multiply $v$
+by $\theta\in[0,1]$. Both $y$ and $h$ scale by $\theta$, so $\Delta z$
+scales by $\theta^2$. We can therefore reach every $(0,0,0,\zeta)$ with
+$|\zeta|\le r_T$ in time at most $2a+d_a$.
+
+Let $\Delta=\varepsilon T/2$. Since $d_a=9\beta a^{-3/2}=o(T)$ we have
+$2a+d_a+\Delta\le T$ for small $T$. For the last interval, of length
+$\Delta$, let $\xi=(x_*,y_*,h_*)$ be the prescribed horizontal endpoint.
+Starting with $(x,y,h)=0$, we take, in the variable $r=t/\Delta$,
+\begin{equation}\label{eq:steer}
+ x=r x_*,\qquad y=(3r^2-2r^3)y_*+\Delta(r^3-r^2)h_*,
+ \qquad h=\dot y .
+\end{equation}
+The endpoint is $\xi$. For $E=|\xi|\le r_T$ and $\Delta\le1$, differentiation
+gives
+\[
+ \|u\|_\infty\le E/\Delta,\quad \|v\|_\infty\le C E/\Delta^2,\quad
+ |x|\le E,\quad |h|\le C E/\Delta,\quad |y|\le C E .
+\]
+Since $r_T=o(\Delta^2)$, these controls are admissible and $|xh|\le C E$.
+Thus the change $H(\xi)$ in $z$ satisfies $|H(\xi)|\le C\Delta E^2$
+independently of the starting height. For $|(\xi,z_*)|<r_T/2$ we have
+$|z_*-H(\xi)|\le r_T$ for small $T$. The loop with
+$\zeta=z_*-H(\xi)$ followed by \eqref{eq:steer} reaches the target exactly.
+\end{proof}
+
+The inclusion \eqref{eq:ball} in Proposition~\ref{prop:lower} proves
+STLC. Since $T^2\log a\to0$, it also gives
+\begin{equation}\label{eq:liminf}
+ \liminf_{T\downarrow0} T^2\log b(T)
+ \ge -\frac{20\ell}{(1-\varepsilon)^2}.
+\end{equation}
+The factor $20$ comes from the fifth power of $b_0$ in $\beta^2$ and
+the factor four in $T^2/a^2=4/(1-\varepsilon)^2$. Letting
+$\ell\downarrow56/9$ and $\varepsilon\downarrow0$ after taking the limit
+inferior gives the lower bound $-1120/9$.
+
+\section{An estimate in terms of the peak excursion}\label{sec:peak}
+
+The endpoint condition $x(\tau)=0$ in \eqref{eq:section} is essential.
+For instance, $u=-1$ and $v=1$ give
+\[
+ (x,y,h)=(-t,t^2/2,t),\qquad q_-=0,\qquad
+ z(t)=-\frac{t^7}{28}
+\]
+in the base system. In \eqref{eq:pert} the height increases by
+$t^{2k+1}/(2k+1)$ and remains negative for small $t>0$ if $k\ge4$.
+
+On returns to $x=0$ we can integrate a total derivative without a
+boundary term. We choose it to control the loss on $|x|\le a$ for
+arbitrary reversals of direction. Section~\ref{sec:sharp} will also use
+the pointwise estimate on portions of trajectories.
+
+\begin{lemma}\label{lem:rough}
+Let $0<a\le1/8$ and define
+\begin{equation}\label{eq:rough}
+ \delta_a=a e^{-1/(4a)},\quad
+ w_a(x)=-\frac1{2+\log^+(|x|/\delta_a)},\quad
+ P_a=xw_a(x)y^2,
+\end{equation}
+where $\log^+ r=\max\{\log r,0\}$ for $r>0$ and $\log^+0=0$.
+Along any trajectory of the first three equations of \eqref{eq:base},
+almost everywhere on $\{|x|\le a\}$,
+\begin{equation}\label{eq:roughdiff}
+ Q-x^2y^2+\frac{\dif}{\dif t}P_a(x,y)\ge-2\delta_a^2h^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $w=w_a(x)$ and $D=xw_a'(x)$, with $D=0$ at $|x|=\delta_a$.
+The logarithm is chosen so that $D=w^2$ for $|x|>\delta_a$, whereas
+$D=0$ for $|x|\le\delta_a$. For fixed $a$, $w_a$ is Lipschitz and
+\begin{equation}\label{eq:chain}
+ \dot P_a=u(w+D)y^2+2xwyh\quad\text{a.e.}
+\end{equation}
+Indeed, an absolutely continuous function has derivative zero almost
+everywhere on each level set. The points in a given level set at which the derivative
+exists and is nonzero are isolated in the set, hence countable. Thus
+$\dot x=0$ almost everywhere on $x=\pm\delta_a$, and the Lipschitz bound
+gives the same conclusion for the derivative of $w_a(x(t))$ there.
+
+At a fixed state, $Q_u$ plus the right-hand side of \eqref{eq:chain} is
+affine in $u$. Its values at the endpoints of the control interval are
+\begin{equation}\label{eq:endpoints}
+ \begin{aligned}
+ u=1:\quad  &q_+^2+w yq_+ + D y^2,\\
+ u=-1:\quad &q_-^2+w yq_- -(5w+D)y^2 .
+ \end{aligned}
+\end{equation}
+These are algebraic evaluations, also at the two cutoff levels where the
+actual $u$ is zero almost everywhere. For either square we use
+$q^2+w yq\ge q^2/2-w^2y^2/2$.
+
+For $u=1$ and $|x|>\delta_a$ this gives at least $w^2y^2/2$.
+In the inner region $|x|\le\delta_a$ we have $w^2=1/4$ and
+\[
+ \tfrac12q_+^2\ge \tfrac14 y^2-2x^2h^2,
+\]
+since the difference is $(2xh+y/2)^2$. Hence the first expression in
+\eqref{eq:endpoints} is at least $w^2y^2/2-2\delta_a^2h^2$ everywhere.
+For $u=-1$ the second expression is at least
+$(5|w|-D-w^2/2)y^2\ge w^2y^2/2$ since $D\le w^2$ and $|w|\le1/2$.
+The common lower bound holds throughout $[-1,1]$. Finally, for $|x|\le a$,
+\[
+ |w|\ge\frac1{2+1/(4a)}\ge 2a,\qquad \tfrac12 w^2\ge x^2 .
+\]
+Subtracting $x^2y^2$ proves \eqref{eq:roughdiff}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jet}]
+STLC of $X$ follows from Proposition~\ref{prop:lower}. Fix any controls
+of duration $0<\tau\le1/8$ from zero with $x(\tau)=0$. There are no
+terminal conditions on $y,h$. Put $a=\max_{[0,\tau]}|x|\le\tau$.
+If $a=0$, then $\dot z=Q\ge0$ a.e.\ in both systems. For $a>0$ the boundary
+values of $P_a$ vanish. By Lemma~\ref{lem:rough} and \eqref{eq:basic},
+\begin{equation}\label{eq:peak}
+ \int_0^\tau (Q-x^2y^2)\dd t
+ \ge -2\delta_a^2\int_0^\tau h^2\dd t
+ \ge -\tfrac23\tau^3 a^2 e^{-1/(2a)} .
+\end{equation}
+Since $a\le\tau\le T$, this gives $d(T)\le(2/3)T^5 e^{-1/(2T)}$
+for $T\le1/8$. For the perturbation we retain $a$ in \eqref{eq:peak}.
+
+Choose $s_*$ with $|x(s_*)|=a$. Since $x$ is $1$-Lipschitz and starts
+at zero, $s_*\ge a$ and $|x(s)|\ge a-(s_*-s)$ on $[s_*-a,s_*]$.
+As in the excursion estimate of Jin \cite[\S2]{JinJets}, we obtain
+\[
+ \int_0^\tau x^{2k}\dd t\ge\int_0^a r^{2k}\dd r
+ =\frac{a^{2k+1}}{2k+1}.
+\]
+For fixed $k\ge1$ the exponential series gives
+$e^{-1/(2a)}\le (2k-1)!(2a)^{2k-1}$. Thus for \eqref{eq:pert},
+\[
+ z(\tau)\ge a^{2k+1}\left(\frac1{2k+1}-C_k\tau^3\right),
+ \qquad C_k=\frac{2^{2k}}{3}(2k-1)! .
+\]
+With $T_k=\min\{1/8,[2(2k+1)C_k]^{-1/3}\}$ the parenthesis is positive
+for every $0<\tau\le T_k$, independently of the peak and the controls.
+Including duration zero gives \eqref{eq:section}. Every neighborhood
+of zero meets the excluded negative axis. Finally the only modified
+component differs by $x^{2k}$, whose derivatives through total order $N$
+vanish at zero whenever $2k>N$.
+\end{proof}
+
+\section{Sharp decay along the negative axis}\label{sec:sharp}
+
+The bound \eqref{eq:peak} is sufficient to compare the two systems,
+but its exponential scale differs from that of \eqref{eq:ball}. We now fix a trajectory of \eqref{eq:base} from zero with
+$x(\tau)=0$, $0<\tau\le T$, and use
+\begin{equation}\label{eq:tent}
+ |x(t)|\le\min\{t,\tau-t\}.
+\end{equation}
+On the positive half-line put $R=\tau-t$. Starting at $x>0$, the largest
+level one can visit and still return in time $R$ is $A=(R+x)/2$.
+This suggests the function
+\begin{equation}\label{eq:V}
+ V(x,R)=\int_x^A s\dd s+\frac{A^2}{7}
+       =\frac9{14}A^2-\frac{x^2}{2}.
+\end{equation}
+Indeed, on the ideal outward and return curves where the respective
+squares vanish, the integral of $x^2y^2$ from the current point to the
+turn at $A$ and back to zero would be $xy^2 V(x,R)$, with $x,y$ evaluated
+at the current point. The product $xy^2$ is constant along the ideal outward curve.
+This explains the factor $x$ in the next choice of a total derivative.
+
+\subsection{A time-dependent coefficient away from zero}
+On $x>0$, \eqref{eq:tent} gives $x\le A\le T/2$, so
+$0\le V\le M$ with $M=9T^2/56$. Differentiating \eqref{eq:V} yields
+\begin{align}
+ x(V_R-V_x)&=x^2,\label{eq:Vplus}\\
+ 5V+x(V_R+V_x)-x^2
+ &=\tfrac9{14}(A-x)(5A+7x)\ge0.\label{eq:Vminus}
+\end{align}
+These relations account for the negative term in $\dot z$ at the two
+extreme velocities. To control the mixed term from differentiating
+$y^2$ we add a function $D$ of $x$ alone. For $D\ge0$ we have $|V+D|\le U$, where
+$U=M+D$. After reserving $\varepsilon Q$, completing
+the square will cost at most $U^2y^2/[4(1-\varepsilon)]$. We therefore
+choose $-xD'$ equal to $U^2/[4(1-\varepsilon)]$.
+
+Fix $0<\varepsilon<1/2$. We start with $D(T)=M^2$ and stop at the
+level $\delta$ where $U(\delta)=T$. More explicitly, put
+\begin{equation}\label{eq:scales}
+ c=\frac1{4(1-\varepsilon)},\qquad U_T=M+M^2,\qquad
+ \delta=T\exp\left[-\frac1c\left(\frac1{U_T}-\frac1T\right)\right].
+\end{equation}
+For small $T$, $0<U_T<T$ and $0<\delta<T$. Define on $[\delta,T]$
+\begin{equation}\label{eq:U}
+ U(x)=\left(\frac1{U_T}-c\log(T/x)\right)^{-1},\qquad
+ D(x)=U(x)-M .
+\end{equation}
+From \eqref{eq:U} we get $U(\delta)=T$, $U(T)=U_T$, $xD'=-cU^2$,
+and $M^2\le D\le T$. In particular, for $T\le1$,
+\begin{equation}\label{eq:slack}
+ 2cU^2 \le 4c(D^2+M^2)\le 4D\le 5D .
+\end{equation}
+
+We use the coefficient with the remaining time on the positive half-line
+and with elapsed time on the negative half-line. For $|x(t)|\ge\delta$ let
+\begin{equation}\label{eq:Pone}
+ \begin{aligned}
+  P_1(t)&=x(t)w(t)y(t)^2,\\
+  w(t)&=-V(|x(t)|,R_*)-D(|x(t)|),\qquad
+  R_*=\begin{cases}
+    \tau-t,&x(t)>0,\\
+    t,&x(t)<0.
+   \end{cases}
+ \end{aligned}
+\end{equation}
+In either case $|w|\le U(|x|)\le T$. We use the reserved fraction of $Q$ to
+control the boundary terms when we integrate over several intervals.
+
+\begin{lemma}\label{lem:outer}
+On every interval where $|x|\ge\delta$,
+\begin{equation}\label{eq:outer}
+ Q-x^2y^2+\dot P_1\ge\varepsilon Q\quad\text{a.e.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x\ge\delta$ we have $\dot w=V_R-uV_x+ucU^2/x$. Differentiating
+$P_1$ gives $\dot P_1=(uw+x\dot w)y^2+2xwyh$. At the two extreme values
+of $u$, the left-hand side of \eqref{eq:outer} is therefore
+\begin{align*}
+ u=1:\quad &q_+^2+w yq_+ + cU^2 y^2,\\
+ u=-1:\quad &q_-^2+w yq_- +
+ \bigl(5V+x(V_R+V_x)-x^2+5D-cU^2\bigr)y^2 ,
+\end{align*}
+where we used \eqref{eq:Vplus} in the first line. By \eqref{eq:Vminus}
+and \eqref{eq:slack} the last coefficient in the second line is at least
+$cU^2$. For $q=q_\pm$,
+\[
+ (1-\varepsilon)q^2+w yq+cU^2y^2
+ =(1-\varepsilon)\left(q+\frac{wy}{2(1-\varepsilon)}\right)^2
+       +c(U^2-w^2)y^2\ge0 .
+\]
+This proves \eqref{eq:outer} by affinity in $u$.
+
+For $x\le-\delta$, set $t=\tau-s$ and
+$(\bar x,\bar y,\bar h)(s)=(-x,y,-h)(t)$.
+The transformed controls are $(u,v)(t)$, both squares are unchanged,
+and the positive-side expression for $\bar P_1(s)$ equals $-P_1(\tau-s)$.
+Its derivative in $s$ is $\dot P_1(\tau-s)$. The transformed $x$ satisfies
+\eqref{eq:tent}, and the positive-side calculation used no initial
+conditions on $y,h$. This proves the assertion on the negative side.
+\end{proof}
+
+\subsection{A short-interval estimate at the cutoff}
+The size of a boundary term in \eqref{eq:Pone} is at most $T\delta y^2$
+at $|x|=\delta$. The acceleration bound lets us estimate this trace using
+$Q$ on just one side of the boundary. The error scales as $\delta^5$, just as the squared
+amplitude in \eqref{eq:beta} scales as $b_0^5$.
+
+\begin{lemma}\label{lem:trace}
+Suppose $|x(t_0)|=\delta>0$ and $I\subset[0,\tau]$ is an interval of
+length $\delta$ with endpoint $t_0$. There is an absolute constant $C_0$
+such that
+\begin{equation}\label{eq:trace}
+ \delta y(t_0)^2+\delta^3h(t_0)^2
+ \le C_0\int_I Q\dd t+C_0\delta^5 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $t=t_0+e\delta s$ for $0\le s\le1$ and $e\in\{-1,1\}$.
+Set $X(s)=x(t)/\delta$, $U_*(s)=u(t)$, $a_1=y(t_0)$ and
+$a_2=\delta h(t_0)$. We have $X(0)=\pm1$, $X'=eU_*$, $|X|\le2$ and
+\[
+ \delta h(t)=a_2+O(\delta^2),\qquad
+ y(t)=a_1+e a_2 s+O(\delta^2),
+\]
+with absolute error bounds since $|\dot h|\le1$. For the affine
+approximation to $y$ set
+\[
+ f_j(s)=2X(s)a_2+j(a_1+e a_2 s),\qquad j=1,4.
+\]
+We claim that for some $\lambda>0$, uniformly in these data,
+\begin{equation}\label{eq:compact}
+ \int_0^1\left(\frac{1+U_*}2 f_1^2+\frac{1-U_*}2 f_4^2\right)\dd s
+ \ge\lambda(a_1^2+a_2^2).
+\end{equation}
+By homogeneity assume $a_1^2+a_2^2=1$. We minimize over this unit circle,
+the signs $e$ and $X(0)$, and all measurable $|U_*|\le1$ with $X'=eU_*$. Along a minimizing sequence we may fix
+the signs and take convergent subsequences of the coefficients. By
+Arzel\`a--Ascoli the paths $X$ have a uniformly convergent subsequence.
+We may also assume the controls converge weak-star in the unit ball
+of $L^\infty(0,1)$ since $L^1(0,1)$ is separable.
+Integration against interval indicators preserves $X'=eU_*$ in the limit.
+Since the $f_j$ converge uniformly, the integral converges by its affine
+dependence on $U_*$.
+
+Thus the minimum is attained. If it were zero, then $a_2\ne0$, since
+$a_2=0$ gives $f_1^2=1$ and $f_4^2=16$. For $a_2\ne0$,
+the two $f_j$ can vanish simultaneously only where $a_1+e a_2 s=0$,
+at most one point. Hence $U_*=\pm1$ almost everywhere. On $\{U_*=1\}$
+we have $f_1=0$ almost everywhere, whereas
+$f_1'=e a_2(2U_*+1)=3e a_2$ there. On $\{U_*=-1\}$ we have $f_4=0$
+almost everywhere, whereas $f_4'=e a_2(2U_*+4)=2e a_2$ there.
+By the level-set property used in Lemma~\ref{lem:rough}, both sets would
+have measure zero. This contradiction proves \eqref{eq:compact}.
+
+The errors in replacing $q_+,q_-$ by $f_1,f_4$ are $O(\delta^2)$.
+Using $(f+r)^2\ge f^2/2-r^2$ and rescaling time gives
+$\int_I Q\dd t\ge(\lambda/2)\delta(a_1^2+a_2^2)-C\delta^5$,
+which proves \eqref{eq:trace}.
+\end{proof}
+
+\subsection{Summing over excursions}
+There may be infinitely many crossings of $|x|=\delta$, so an error of
+order $\delta^5$ per crossing would give no global bound. We apply
+Lemma~\ref{lem:outer} only to excursions reaching a second, much larger
+level. Lemma~\ref{lem:rough} covers all the intervening times.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Keep $\varepsilon$ fixed in \eqref{eq:scales}. Put $a_0=T^3$ and
+$\delta_0=\delta_{a_0}=a_0 e^{-1/(4a_0)}$. By \eqref{eq:scales},
+\begin{equation}\label{eq:scale-limit}
+ T^2\log\delta\longrightarrow-\frac{224}{9}(1-\varepsilon),
+ \qquad T^2\log\delta_0\longrightarrow-\infty .
+\end{equation}
+In particular $\delta<a_0/2$ for small $T$. Among the connected components
+of $\{t:|x(t)|>\delta\}$ select those reaching $|x|\ge a_0$, and denote
+their union by $J$. Each selected interval has both endpoints at
+$|x|=\delta$ by $x(0)=x(\tau)=0$. Its length is at least
+$2(a_0-\delta)>2\delta$. The number of selected intervals is at most
+$T/[2(a_0-\delta)]=O(T^{-2})$.
+
+Use $P_1$ on the selected intervals and $P_0=P_{a_0}(x,y)$ from
+\eqref{eq:rough} on their complement, where $|x|\le a_0$.
+At a selected endpoint $t_i$,
+\[
+ \log(\delta/\delta_0)=\frac1{4T^3}+O(T^{-2}),\qquad
+ |w_{a_0}(\pm\delta)|=O(T^3).
+\]
+Hence $|P_1-P_0|(t_i)\le 2T\delta y(t_i)^2$ for small $T$.
+Take $I_i$ of length $\delta$ from $t_i$ into the selected interval.
+The interiors of all $I_i$ are disjoint. Counting both ends of each
+interval, even at a shared endpoint, Lemma~\ref{lem:trace} gives
+\[
+ \sum_i |P_1-P_0|(t_i)
+ \le 2TC_0\int_J Q\dd t+C T^{-2}\delta^5 .
+\]
+Since $P_0$ vanishes at $0,\tau$, integration of \eqref{eq:outer} and
+\eqref{eq:roughdiff} on the respective intervals gives
+\begin{align*}
+ z(\tau)&\ge \varepsilon\int_J Q\dd t
+       -2\delta_0^2\int_{[0,\tau]\setminus J}h^2\dd t
+       -\sum_i|P_1-P_0|(t_i)\\
+ &\ge -C T^{-2}\delta^5-2T^3\delta_0^2
+\end{align*}
+once $2TC_0\le\varepsilon$. The bound is uniform for all durations
+$\tau\le T$ and all controls with $x(\tau)=0$, including paths with
+infinitely many reversals. By \eqref{eq:scale-limit},
+\[
+ \limsup_{T\downarrow0}T^2\log d(T)
+ \le -\frac{1120}{9}(1-\varepsilon).
+\]
+Letting $\varepsilon\downarrow0$ and using $b(T)\le d(T)$ together with
+\eqref{eq:liminf} proves \eqref{eq:rate}.
+\end{proof}
+
+\section{Finite concatenations of the four fields}\label{sec:vertices}
+
+For analytic control-affine systems with a compact convex input set of
+full affine span, the qualitative passage from STLC to piecewise constant
+extreme controls follows from Sussmann \cite[Propositions 2.2--2.3]{Sus}.
+Here we give a direct argument that preserves the interior of the reachable
+set with arbitrarily little extra time. The linear equations for $(x,y,h)$
+allow exact matching on a time grid. We recover the last coordinate by
+varying the controls continuously between two trajectories.
+
+\begin{proposition}\label{prop:vertex}
+For the sets in \eqref{eq:radii} and Corollary~\ref{cor:vertices},
+\begin{equation}\label{eq:inclusions}
+ \operatorname{int}\cR(S)\subset\cA(T)\subset\cR(T)
+ \qquad (0<S<T).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider a scalar control $f$ on a grid cell of length $l$, with local
+time $s\in[0,l]$. Let $p=(1+f)/2$, $m=\int_0^l p\dd s$ and
+$\mu=\int_0^l s p(s)\dd s$. Since $0\le p\le1$,
+\begin{equation}\label{eq:moments}
+ m^2/2\le\mu\le lm-m^2/2 .
+\end{equation}
+The lower bound in \eqref{eq:moments} follows by integrating
+$(s-m)(p(s)-\mathbf1_{[0,m]}(s))\ge0$. Reflection gives the second.
+If $m>0$, the interval of length $m$ centered at $\mu/m$ lies in
+$[0,l]$. Replacing $p$ by its indicator preserves both moments.
+For $m=0$ use the zero function. Thus $f$ can be replaced by a
+$\{-1,1\}$-valued control with the same two moments. This replacement is
+continuous in $L^1$ as a function of $(m,\mu)$, including at $m=0$
+where the length tends to zero.
+
+Divide $[0,S]$ into equal cells of length $l$ and make the replacement
+separately for $u$ and $v$. At every grid point the values of $x,h$ agree
+with the originals by the zeroth moments. The same holds for $y$ since
+its cell increment is $lh_{\rm in}+\int_0^l(l-s)v(s)\dd s$, with
+$h_{\rm in}$ the initial value on the cell. Both triples are uniformly
+Lipschitz with a bound depending only on $S$, by \eqref{eq:basic}.
+Freezing $(x,y,h)$ at the left endpoint of each cell changes either
+integral of $\dot z$ over that cell by at most $C_S l^2$, by polynomial
+smoothness on the bounded state range. The frozen integrals agree by
+affinity in $u$ and equality of its zeroth moments. Hence the total error
+in $z(S)$ is at most $2C_S S l$.
+
+If $(\xi,z_*)\in\operatorname{int}\cR(S)$, then
+$(\xi,z_*\pm r)\in\cR(S)$ for some $r>0$. Wait at the origin if necessary
+so both controls have duration $S$. Their convex interpolants still end
+at $\xi$ in the first three coordinates by linearity. Choose a common grid
+with $2C_S S l<r$. After replacement, the controls depend continuously on the interpolation
+parameter in $L^1$. Integrating the first three equations gives continuous
+dependence of $(x,y,h)$ in the uniform norm. Since $\dot z$ is affine
+in $u$ with continuous coefficients on the bounded state range, the
+final height is continuous as well. The heights at the two ends of the interpolation straddle $z_*$. An intermediate parameter
+therefore reaches $(\xi,z_*)$ exactly by finitely many arcs of
+\eqref{eq:vertices} in time $S<T$. The second inclusion is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:vertices}]
+By \eqref{eq:inclusions} in Proposition~\ref{prop:vertex}, the inradius for $\cA(T)$ lies between $b(S)$
+and $b(T)$, and its negative depth lies between $b(S)$ and $d(T)$.
+This proves STLC. With $S=(1-\varepsilon)T$, Theorem~\ref{thm:rate}
+and then $\varepsilon\downarrow0$ give both limits. Each perturbed
+concatenation uses an admissible control of \eqref{eq:pert}, so
+\eqref{eq:section} applies. The jets of all four fields agree through
+order $N$ if $2k>N$.
+
+For fixed $T$ there is even a common finite bound on the number of
+arcs needed for a neighborhood. If $B(0,\rho)\subset\cR(S)$ with
+$S<T$, we may take $r=\rho/2$ in the proof of Proposition~\ref{prop:vertex}
+for every target in $B(0,\rho/2)$. One grid then suffices, with at most
+five arcs per cell since each control has at most two jumps inside it.
+
+To see why the bound must grow, consider a concatenation of at most $K$ arcs of total length
+$\tau>0$ ending at $x=0$. The arcs with $u=1$ have total length $\tau/2$.
+On one such arc of length $l\ge\tau/(2K)$, $v=\pm1$ is constant and
+$q_+=2xh+y$ is quadratic in local time with leading coefficient $5v/2$.
+Since $s^2-s+1/6$ is orthogonal to $1,s$ in $L^2(0,1)$ and has squared
+norm $1/180$, rescaling gives
+\[
+ \int_0^\tau Q\dd t\ge \frac{5}{144}\left(\frac{\tau}{2K}\right)^5,
+ \qquad
+ \int_0^\tau x^2y^2\dd t\le\frac{\tau^7}{28},
+\]
+where the second inequality follows from \eqref{eq:basic}. For each fixed $K$, the first
+bound exceeds the second for all sufficiently small $\tau>0$.
+Thus no such concatenation reaches the negative $z$-axis in small time.
+\end{proof}
+
+\section*{Declaration of AI use}
+OpenAI GPT-6.3 Astra was used to assist with developing the mathematical
+arguments, checking symbolic computations, and drafting and editing the
+manuscript. The author takes responsibility for the mathematical claims
+and the final content.
+
+\begin{thebibliography}{9}
+
+\bibitem{Agr}
+A.~A. Agrachev,
+\emph{Is it possible to recognize local controllability in a finite number
+of differentiations?}
+In \emph{Open Problems in Mathematical Systems and Control Theory}
+(V.~Blondel, E.~D. Sontag, M.~Vidyasagar and J.~C. Willems, eds.),
+Springer, London, 1999, 15--18.
+\href{https://doi.org/10.1007/978-1-4471-0807-8_4}{\texttt{10.1007/978-1-4471-0807-8\_4}}.
+\href{https://people.sissa.it/~agrachev/agrachev_files/PROBLEM.pdf}{Author's version},
+\S\S1.1--1.2.
+
+\bibitem{BM}
+K.~Beauchard and F.~Marbach,
+\emph{Some quartic control results for scalar-input systems},
+preprint, 28 August 2026,
+\href{https://arxiv.org/abs/2608.28582v1}{arXiv:2608.28582v1}.
+
+\bibitem{Jaf}
+S.~Jafarpour,
+\emph{On small-time local controllability},
+SIAM J. Control Optim. \textbf{58} (2020), 425--446.
+\doi{10.1137/16M1068797}.
+Numbering follows \href{https://arxiv.org/abs/1604.02432v7}{arXiv:1604.02432v7},
+19 November 2019.
+
+\bibitem{JinBall}
+K.~Jin,
+\emph{Small-time controllability without polynomial reachable neighborhoods},
+preprint, 12 October 2026,
+\href{https://github.com/yuiyuiui/AIM/blob/fff30eeb072395341d9944e4c75d5267b770f3b8/research/solutions/417-polynomial-reachable-growth-counterexample/paper/main.pdf}{AIM 417, revision \texttt{fff30ee}}.
+
+\bibitem{JinJets}
+K.~Jin,
+\emph{Failure of finite-jet determination for small-time local controllability},
+preprint, 15 October 2026,
+\href{https://clopen.solutions/submissions/aim-paper-main-42/v1/}{Clopen, version 1},
+\href{https://github.com/MColbrook/AIM/blob/24edaadc6bb272737d8da0745c662c992db07b22/research/solutions/141-finite-jet-control-counterexample/paper/main.pdf}{AIM 141, revision \texttt{24edaad}}.
+
+\bibitem{Kaw}
+M.~Kawski,
+\emph{Control variations with an increasing number of switchings},
+Bull. Amer. Math. Soc. (N.S.) \textbf{18} (1988), 149--152.
+\doi{10.1090/S0273-0979-1988-15630-3}.
+Claims 1--2 in the
+\href{https://www.researchgate.net/publication/2609030_Control_variations_with_an_increasing_number_of_switchings}{author's manuscript}
+dated 28 June 1987.
+
+\bibitem{Sus}
+H.~J. Sussmann,
+\emph{A general theorem on local controllability},
+SIAM J. Control Optim. \textbf{25} (1987), 158--194.
+\doi{10.1137/0325011}.
+
+\end{thebibliography}
+\end{document}
