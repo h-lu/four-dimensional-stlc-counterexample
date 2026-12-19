@@ -1,7 +1,7 @@
 # A four-dimensional polynomial counterexample to finite-jet determination of small-time local controllability
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3951a3)](#lean-formalization)
-[![Lean verification](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml/badge.svg?branch=lean-theorem-1.1)](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml)
+[![Lean verification](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml)
 
 Haibo Lu, Shanghai Institute of Technology
 
