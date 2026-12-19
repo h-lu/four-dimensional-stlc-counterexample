@@ -1,5 +1,8 @@
 # A four-dimensional polynomial counterexample to finite-jet determination of small-time local controllability
 
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3951a3)](#lean-formalization)
+[![Lean verification](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml/badge.svg?branch=lean-theorem-1.1)](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml)
+
 Haibo Lu, Shanghai Institute of Technology
 
 [Read the preprint (PDF)](paper.pdf) · [LaTeX source](paper.tex)
@@ -13,6 +16,34 @@ The preprint gives one fixed four-dimensional polynomial control-affine system w
 - **Corollary 1.3 (finite switching).** The same finite-jet counterexample holds for the corresponding family of four polynomial vertex vector fields, using finite concatenations rather than arbitrary measurable mixtures.
 
 The example reduces the state dimension from the five-dimensional construction of [Jin](https://clopen.solutions/submissions/aim-paper-main-42/v1/). It does not decide the three-dimensional case. The mathematical proofs are in the paper; the reproduction materials independently expose the exact algebraic calculations.
+
+## Lean formalization
+
+[Theorem 1.1](paper.pdf) is formalized in Lean 4. The proof establishes
+small-time local controllability of one fixed polynomial system on four
+real coordinates for bounded measurable controls. It also proves that, for each
+positive perturbation index, the reachable set of the perturbed system stays
+in the half-section `z ≥ 0` whenever `x = 0` and the time budget is small
+enough. Thus for every finite order, all the perturbations of the specified
+sufficiently high even degree preserve the jets through that order but destroy
+small-time local controllability.
+
+- [Lean theorem](formalization/FourDimensionalSTLC/Thm1_1.lean) and [full paper quantifiers](formalization/VerifyPaperTheorem1_1.lean)
+- [Statement correspondence](formalization/CORRESPONDENCE.md)
+- [Tagged snapshot](https://github.com/h-lu/four-dimensional-stlc-counterexample/tree/lean-thm1.1-v1.0.0)
+
+With [Elan](https://github.com/leanprover/elan) installed:
+
+```sh
+cd formalization
+lake exe cache get
+./check.sh
+```
+
+The check builds with pinned Lean and Mathlib, replays the kernel, checks for
+proof placeholders, and audits dependencies against the three standard Lean
+axioms. This release does **not** formalize the sharp rates in Theorem 1.2
+or the finite-switching result in Corollary 1.3.
 
 ## Reproduction
 

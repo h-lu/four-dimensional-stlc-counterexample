@@ -1,0 +1,13 @@
+import FourDimensionalSTLC.Thm1_1
+import Mathlib.Util.AssertNoSorry
+
+open FourDimensionalSTLC
+
+#print FourDimensionalSTLC.theorem1_1_statement
+#check FourDimensionalSTLC.base_stlc_proved
+#check FourDimensionalSTLC.theorem1_1_proved
+#print axioms FourDimensionalSTLC.base_stlc_proved
+#print axioms FourDimensionalSTLC.theorem1_1_proved
+
+assert_no_sorry FourDimensionalSTLC.base_stlc_proved
+assert_no_sorry FourDimensionalSTLC.theorem1_1_proved
