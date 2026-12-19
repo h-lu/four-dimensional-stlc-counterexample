@@ -1,7 +1,6 @@
 # A four-dimensional polynomial counterexample to finite-jet determination of small-time local controllability
 
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-3951a3)](#lean-formalization)
-[![Lean verification](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml)
+[![Lean verification: Theorems 1.1 and 1.2](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/four-dimensional-stlc-counterexample/actions/workflows/lean.yml?query=branch%3Amain)
 
 Haibo Lu, Shanghai Institute of Technology
 
@@ -19,18 +18,16 @@ The example reduces the state dimension from the five-dimensional construction o
 
 ## Lean formalization
 
-[Theorem 1.1](paper.pdf) is formalized in Lean 4. The proof establishes
-small-time local controllability of one fixed polynomial system on four
-real coordinates for bounded measurable controls. It also proves that, for each
-positive perturbation index, the reachable set of the perturbed system stays
-in the half-section `z ≥ 0` whenever `x = 0` and the time budget is small
-enough. Thus for every finite order, all the perturbations of the specified
-sufficiently high even degree preserve the jets through that order but destroy
-small-time local controllability.
+Both theorems are formalized in Lean 4 with pinned Mathlib dependencies.
 
-- [Lean theorem](formalization/FourDimensionalSTLC/Thm1_1.lean) and [full paper quantifiers](formalization/VerifyPaperTheorem1_1.lean)
-- [Statement correspondence](formalization/CORRESPONDENCE.md)
-- [Tagged snapshot](https://github.com/h-lu/four-dimensional-stlc-counterexample/tree/lean-thm1.1-v1.0.0)
+| Paper result | Lean proof | Check against the paper's statement |
+| --- | --- | --- |
+| **Theorem 1.1:** Small-time local controllability of the fixed four-dimensional polynomial system, and its failure after a sufficiently high-order perturbation that preserves the prescribed Taylor jet. | [`STLC.theorem_1_1`](formalization/STLC/Theorem11.lean#L11) | [`Paper.check11`](formalization/Audit.lean#L145) |
+| **Theorem 1.2:** The sharp logarithmic asymptotics of the reachable inradius and the negative-axis depth. Both limits equal −1120/9. | [`STLC.theorem_1_2`](formalization/STLC/Theorem12.lean#L119) | [`Paper.check12`](formalization/Audit.lean#L187) |
+
+[`Paper.lean`](formalization/Paper.lean) states both results directly using Mathlib's Euclidean space, Lebesgue-measurable controls and absolutely continuous trajectories. [`Audit.lean`](formalization/Audit.lean) connects those statements to the proofs. See the [statement correspondence](formalization/CORRESPONDENCE.md) for details.
+
+The single **Lean verification** workflow checks both results, audits their axiom dependencies and replays the kernel. The Lean code is licensed under [Apache 2.0](formalization/LICENSE).
 
 With [Elan](https://github.com/leanprover/elan) installed:
 
@@ -39,11 +36,6 @@ cd formalization
 lake exe cache get
 ./check.sh
 ```
-
-The check builds with pinned Lean and Mathlib, replays the kernel, checks for
-proof placeholders, and audits dependencies against the three standard Lean
-axioms. This release does **not** formalize the sharp rates in Theorem 1.2
-or the finite-switching result in Corollary 1.3.
 
 ## Reproduction
 

@@ -1,29 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
-sha256sum -c SOURCE-SHA256SUMS
-if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' FourDimensionalSTLC \
-    FourDimensionalSTLC.lean Main.lean ReplayTheorem1_1.lean VerifyPaperTheorem1_1.lean; then
-  echo "Forbidden proof placeholder or extra axiom" >&2
-  exit 1
-fi
-lake build FourDimensionalSTLC
-lake env lean Main.lean
-lake env leanchecker --fresh FourDimensionalSTLC.Thm1_1
-report="$(mktemp)"
-trap 'rm -f "$report"' EXIT
-{ lake env lean ReplayTheorem1_1.lean; lake env lean VerifyPaperTheorem1_1.lean; } | tee "$report"
-python3 - "$report" <<'PY'
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+sha256sum -c verification/sources.sha256
+lake build
+log="$(mktemp)"
+trap 'rm -f "$log"' EXIT
+lake env lean --trust=0 -DwarningAsError=true -DautoImplicit=false verification/Check.lean | tee "$log"
+python3 - "$log" <<'PY'
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
-text = Path(sys.argv[1]).read_text()
-allowed = {"propext", "Classical.choice", "Quot.sound"}
-for name in ("FourDimensionalSTLC.base_stlc_proved",
-             "FourDimensionalSTLC.theorem1_1_proved", "paperTheoremOneOne"):
-    match = re.search(rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]", text)
-    if match is None or not set(map(str.strip, match[1].split(","))) <= allowed:
-        raise SystemExit(f"Unexpected or missing axiom report for {name}")
-print("Theorem 1.1, including the paper's universal jet quantifier, verified.")
+expected = set(re.findall(r'^#print axioms (\S+)', Path('verification/Check.lean').read_text(), re.M))
+main = {'STLC.theorem_1_1', 'STLC.theorem_1_2', 'Paper.check11', 'Paper.check12'}
+reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(sys.argv[1]).read_text())
+allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+assert main <= expected and {n for n, _ in reports} == expected, 'Missing theorem or axiom report'
+for name, deps in reports:
+    assert {d.strip() for d in deps.split(',') if d.strip()} <= allowed, f'Unexpected axiom in {name}'
 PY
+lake env lean --trust=0 -DwarningAsError=true -DautoImplicit=false verification/Inspect.lean
+lake env leanchecker -v STLC Paper Audit
+lake env leanchecker --fresh -v Audit

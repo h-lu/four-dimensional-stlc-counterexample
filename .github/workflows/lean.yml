@@ -2,8 +2,7 @@ name: Lean verification
 
 on:
   push:
-    branches: [main, 'lean-theorem-1.1']
-    tags: ['lean-thm1.1-v*']
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -13,8 +12,9 @@ permissions:
 
 jobs:
   check:
+    name: Verify Theorems 1.1 and 1.2
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -23,7 +23,8 @@ jobs:
         with:
           lake-package-directory: formalization
           auto-config: false
+          build: false
           use-github-cache: false
           use-mathlib-cache: true
-      - name: Build, replay the Lean kernel, and audit theorem axioms
+      - name: Build both proofs and replay the Lean kernel
         run: bash formalization/check.sh
