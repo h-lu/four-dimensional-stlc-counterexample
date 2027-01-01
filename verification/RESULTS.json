@@ -1,0 +1,114 @@
+{
+  "scope": "Local reproduction only. No official report or registry action.",
+  "date_utc": "2027-01-01",
+  "source": {
+    "repository": "h-lu/four-dimensional-stlc-counterexample",
+    "commit": "6953e66695d086ca32c725e39c96f580ec72e622",
+    "upstream_files": 46,
+    "upstream_inventory_sha256": "633b85e8a62d0775014bca1bed2264b1cd7f4c9273f9aa908c900518fa6e06fc",
+    "proof_and_audit_modules_matched": 25,
+    "lean_files": 29,
+    "lines": 3290,
+    "max_lines": 197,
+    "challenge_bytes": 5813,
+    "challenge_lines": 127,
+    "input_inventory_sha256": "7b17f0f283e6bd9ef55395f1fe3416647ee0f3f012bb3362d7d3172315590dd4"
+  },
+  "pipeline_reference": {
+    "repository": "PalomarRegistry/PalomarSubmission",
+    "commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "requested_mode": "full",
+    "requested_profile": "palomar-standard-v1",
+    "profile_digest": "eb97b7b548c5d016967434818f0ed48a215e7fdc15528f564ab21ff2927cfd69",
+    "workflow_executed": false,
+    "submission_made": false
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "pinned_packages": 9,
+    "con_ron_release": "v4.37.0-rc2",
+    "con_ron_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "nanoda_bin_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "bubblewrap_local": "0.11.1",
+    "bubblewrap_profile": "v0.12.0"
+  },
+  "local_results": {
+    "theorems": [
+      "Paper.theorem_1_1",
+      "Paper.theorem_1_2"
+    ],
+    "proof_edges": [
+      [
+        "Paper.theorem_1_1",
+        "Paper.check11"
+      ],
+      [
+        "Paper.theorem_1_2",
+        "Paper.check12"
+      ],
+      [
+        "Paper.check11",
+        "STLC.theorem_1_1"
+      ],
+      [
+        "Paper.check12",
+        "STLC.theorem_1_2"
+      ]
+    ],
+    "standard_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "axiom_reports": 16,
+    "passed_source_and_metadata_checks": true,
+    "spdx": "Apache-2.0",
+    "challenge_placeholders": 2,
+    "solution_placeholders": 0,
+    "challenge_dependency_modules": 4514,
+    "untrusted_challenge_sources": 0,
+    "project_modules_in_solution": 26,
+    "project_declarations": 540,
+    "project_theorem_entries": 415,
+    "all_visited_declarations": 47754,
+    "clean_check_exit": 0,
+    "module_replays_passed": 25,
+    "fresh_solution_replay_exit": 0,
+    "earlier_single_process_multiple_modules_exit": 139,
+    "project_comparator_exit": 0,
+    "protected_comparator_exit": 0,
+    "lean_kernel_accepted": true,
+    "con_ron_verified_declarations": 46392,
+    "con_ron_exit": 0,
+    "nanoda_exit": 0,
+    "export_roots": 35,
+    "identical_exports_across_two_runs": true,
+    "exports": {
+      "Challenge.export": {
+        "bytes": 156193581,
+        "sha256": "1a126a4e815dc46bf854b0badd68ae902a19b0bf37358ca8fb0de2737f427939"
+      },
+      "Solution.export": {
+        "bytes": 330940834,
+        "sha256": "07670394f707d31ae21a968feff72841da69a6187b3109727109dceea31caafe"
+      }
+    }
+  },
+  "local_rendering": {
+    "verso_commit": "6674cf83c82a2c260bf5827d44e58f26568f7cbe",
+    "literate_exit": 0,
+    "core_notation_audit_exit": 0,
+    "verso_html_exit": 0,
+    "sanitizer_exit": 0,
+    "declarations": [
+      "Paper.theorem_1_1",
+      "Paper.theorem_1_2"
+    ],
+    "files_excluding_manifest": 73,
+    "max_file_bytes": 151800,
+    "per_file_limit_bytes": 8388608,
+    "artifact_tree_sha256": "e486c134b932e3fc8c471dec371c7329cd1dbde88449b44df55f7c9eb1d17eb6"
+  }
+}

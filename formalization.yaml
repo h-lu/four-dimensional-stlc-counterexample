@@ -1,0 +1,119 @@
+version: "v0.4"
+project:
+  name: "Finite jets and sharp reachable-set asymptotics for a four-dimensional two-input polynomial system"
+  description: >-
+    A fixed polynomial control-affine system in four real coordinates is
+    small-time locally controllable at zero with two measurable controls
+    in the fixed square [-1,1]². For each integer k ≥ 1, adding x^(2k)
+    to the fourth drift component forces nonnegative fourth coordinates
+    on the whole reachable section x = 0 for all sufficiently short time
+    budgets. For every N ≥ 0 and every k with 2k > N, the perturbation
+    preserves all jets through order N and destroys controllability.
+    For the base system, T² times the natural logarithm of each of the
+    centered Euclidean inradius and the negative fourth-axis depth tends
+    to -1120/9 as T decreases to zero.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC", "math.DS"]
+  msc2020: ["93B05", "93C10"]
+sources:
+  - title: "A four-dimensional polynomial counterexample to finite-jet determination of small-time local controllability"
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "https://github.com/h-lu/four-dimensional-stlc-counterexample/blob/6953e66695d086ca32c725e39c96f580ec72e622/paper.tex"
+    location: "Section 1, pp. 1–2, equations (1.1)–(1.7), Theorems 1.1 and 1.2"
+    relationship: formalizes
+    note: >-
+      The paper and its completed two-theorem Lean development are fixed at
+      the same commit. The paper retains its own terms.
+related_formalizations:
+  - id: "https://github.com/h-lu/four-dimensional-stlc-counterexample/tree/6953e66695d086ca32c725e39c96f580ec72e622/formalization"
+    relationship: adapts
+    note: >-
+      Source of both proofs, the Euclidean vector statements and their audit.
+      All substantive proof modules are included here, ported from Lean
+      4.34.0-rc2 to 4.36.0. The two Solution declarations invoke the existing
+      Paper.check11 and Paper.check12 respectively.
+  - id: "https://github.com/h-lu/four-dimensional-stlc-palomar/tree/694312c2aa9bd99a387e7d20326bd5344886e262"
+    relationship: other
+    note: >-
+      Earlier Theorem 1.1 distribution with a different proof development.
+      Its module layout and dependency pins informed this port. It supplies
+      no proof dependency here and did not include Theorem 1.2.
+status:
+  scope: >-
+    Both complete theorems of the two-input paper. Corollary 1.3 on finite
+    switching is outside this formalization. The two deliberate Challenge
+    theorem placeholders are excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Paper.theorem_1_1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Paper.theorem_1_2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra"]
+      tool_setup: >-
+        The source paper reports assistance with the mathematics, symbolic
+        checks and manuscript preparation. The separate Theorem 1.1 release
+        also reports agent-assisted Lean work.
+    - method: "other"
+      tool_setup: >-
+        The previously published joint development used Lean and Mathlib
+        with tactics including ring, linarith and omega. The frozen release
+        does not give a complete per-proof model history.
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Module port, statement extraction, configuration, source comparison,
+        clean project build, axiom and dependency audit, local Comparator
+        and kernel checks. See VERIFICATION.md for versions and scope.
+      prompting_notes: >-
+        Reuse the existing proofs and preserve the fields, control class,
+        time intervals, jet quantifiers, Euclidean metric and both limits.
+  notes: "No new mathematics is claimed for the compatibility port."
+fidelity:
+  divergences: >-
+    No weakening of the two theorem statements is known. The published
+    formalization proves global analyticity for the displayed polynomial
+    fields, includes the equilibrium, and explicitly records a witness at
+    every order in addition to the universal perturbation statement.
+    Coordinate strings cover all mixed partials, including order zero.
+    The formal proof uses some different intermediate estimates from the
+    paper. The original two Lean proofs are retained.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Local comparison with the frozen paper and Lean sources, clean rebuild,
+    proof dependency checks, Lean kernel replay, Comparator, con-ron and
+    NanoDa. No external human peer review or Palomar decision is claimed.
+alignment:
+  namespace: "Paper"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "Paper.theorem_1_1"
+      module: "Solution"
+      status: "proved"
+      note: "Paper.check11 uses STLC.theorem_1_1 with the whole-section bound and all N,k."
+    - source: "Theorem 1.2"
+      lean: "Paper.theorem_1_2"
+      module: "Solution"
+      status: "proved"
+      note: "Paper.check12 uses STLC.theorem_1_2 for both right-hand limits."
+acknowledgements: "Lean, Mathlib and the maintainers of the verification tools."
